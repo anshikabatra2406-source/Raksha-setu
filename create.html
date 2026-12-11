@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create your profile — Raksha Setu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <a href="index.html" class="brand">Raksha Setu <span>रक्षा सेतु</span></a>
+    <nav class="top-links">
+      <a href="index.html">Home</a>
+    </nav>
+  </div>
+</header>
+
+<main class="shell">
+
+  <div id="form-screen">
+    <h1>Create your emergency profile</h1>
+    <p>Fill in only what you're comfortable sharing. This will be visible to
+       anyone who opens your profile link, so keep it to what a stranger or
+       a hospital would genuinely need in an emergency.</p>
+
+    <form id="profile-form">
+
+      <div class="field-group">
+        <h3>Basic details</h3>
+        <label for="name">Full name</label>
+        <input type="text" id="name" required>
+
+        <div class="row-2">
+          <div>
+            <label for="age">Age</label>
+            <input type="number" id="age" min="0" max="120">
+          </div>
+          <div>
+            <label for="bloodGroup">Blood group</label>
+            <select id="bloodGroup" required>
+              <option value="">Select</option>
+              <option>A+</option><option>A-</option>
+              <option>B+</option><option>B-</option>
+              <option>AB+</option><option>AB-</option>
+              <option>O+</option><option>O-</option>
+              <option>Not sure</option>
+            </select>
+          </div>
+        </div>
+
+        <label for="city">City</label>
+        <select id="city" required>
+          <option value="">Select</option>
+          <option>Indore</option>
+          <option>Bhopal</option>
+          <option>Gwalior</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <h3>Medical history</h3>
+        <div class="hint">Leave blank if none. Be specific — "Type 1 diabetes" helps more than "diabetes".</div>
+
+        <label for="conditions">Existing conditions</label>
+        <textarea id="conditions" placeholder="e.g. Type 2 diabetes, high blood pressure, epilepsy"></textarea>
+
+        <label for="allergies">Allergies</label>
+        <textarea id="allergies" placeholder="e.g. Penicillin, peanuts"></textarea>
+
+        <label for="medicines">Current medicines</label>
+        <textarea id="medicines" placeholder="e.g. Insulin (morning & night), Metformin 500mg"></textarea>
+      </div>
+
+      <div class="field-group">
+        <h3>Emergency contacts</h3>
+        <div class="hint">At least one is required. You can add up to three.</div>
+
+        <div id="contacts-wrap">
+          <div class="contact-block" data-contact>
+            <label>Name</label>
+            <input type="text" class="c-name" required>
+            <label>Relationship</label>
+            <input type="text" class="c-rel" placeholder="e.g. Father, Sister, Friend">
+            <label>Phone number</label>
+            <input type="tel" class="c-phone" placeholder="10-digit mobile number" required>
+          </div>
+        </div>
+        <button type="button" class="small-link" id="add-contact">+ Add another contact</button>
+      </div>
+
+      <div class="field-group">
+        <h3>Where you're usually treated (optional)</h3>
+        <label for="hospital">Preferred hospital / clinic</label>
+        <input type="text" id="hospital" placeholder="e.g. Bombay Hospital, Indore">
+      </div>
+
+      <div class="checkbox-row">
+        <input type="checkbox" id="consent" required>
+        <label for="consent">I understand this information will be visible to anyone who opens
+          my profile link, and I'm creating this voluntarily.</label>
+      </div>
+
+      <div style="margin-top:28px;">
+        <button type="submit" class="btn btn-primary" style="width:100%;">Create my profile</button>
+      </div>
+
+    </form>
+  </div>
+
+  <div id="success-screen" style="display:none;">
+    <h1>Your profile is ready</h1>
+    <p>Save this link somewhere you'll always have it — your phone's notes
+       app, or set it as a home-screen shortcut. Anyone who opens it will see
+       your emergency details.</p>
+    <div class="result-box">
+      <div style="font-size:0.85rem; color:var(--ink-soft);">Your profile link</div>
+      <div class="link-display" id="profile-link"></div>
+      <button class="btn btn-ghost" id="copy-link">Copy link</button>
+    </div>
+    <p style="margin-top:24px; font-size:0.85rem;">
+      Keep this link private — treat it like a password. Only share it with
+      people you trust, or save it somewhere an emergency responder could
+      find it (e.g. a note on your phone's lock screen).
+    </p>
+  </div>
+
+</main>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="db.js"></script>
+<script src="create.js"></script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find a hospital — Raksha Setu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <a href="index.html" class="brand">Raksha Setu <span>रक्षा सेतु</span></a>
+    <nav class="top-links">
+      <a href="triage.html">Check urgency</a>
+      <a href="create.html">Create a profile</a>
+    </nav>
+  </div>
+</header>
+
+<main class="shell">
+
+  <h1>Find the right hospital</h1>
+  <p>This ranks hospitals by distance <em>and</em> specialty match, not just
+     "nearest." Currently covering Indore, Bhopal and Gwalior.</p>
+
+  <div class="field-group">
+    <label for="city-select">City</label>
+    <select id="city-select">
+      <option value="">Select a city</option>
+      <option>Indore</option>
+      <option>Bhopal</option>
+      <option>Gwalior</option>
+    </select>
+
+    <label for="specialty-select">What kind of care is needed? (optional)</label>
+    <select id="specialty-select">
+      <option value="">Any / not sure</option>
+      <option value="trauma">Trauma / accident</option>
+      <option value="cardiology">Heart / cardiology</option>
+      <option value="neurology">Stroke / neurology</option>
+      <option value="orthopedics">Bone / orthopedics</option>
+      <option value="obstetrics">Pregnancy / obstetrics</option>
+      <option value="oncology">Cancer / oncology</option>
+      <option value="surgery">General surgery</option>
+      <option value="general">General medicine</option>
+    </select>
+
+    <button id="use-location" class="btn btn-ghost" style="margin-top:16px;">
+      Use my current location for distance ranking
+    </button>
+    <div id="location-status" style="font-size:0.85rem; color:var(--ink-soft); margin-top:8px;"></div>
+
+    <button id="find-btn" class="btn btn-primary" style="width:100%; margin-top:20px;">
+      Find hospitals
+    </button>
+  </div>
+
+  <div id="results"></div>
+
+  <div class="footer-note">
+    Bed availability shown as "not connected yet" means no hospital in this
+    demo is feeding live data. This becomes real once a hospital partners
+    with the project and updates it from their side (see project README).
+  </div>
+
+</main>
+
+<script src="js/hospitals-data.js"></script>
+<script src="js/hospitals-rank.js"></script>
+</body>
+</html>

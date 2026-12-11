@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emergency Medical Info — Raksha Setu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="e-top">EMERGENCY MEDICAL PROFILE — Raksha Setu</div>
+
+<main class="shell" style="padding-top:28px;">
+
+  <div id="loading" class="empty-state">
+    <p>Loading profile…</p>
+  </div>
+
+  <div id="not-found" class="empty-state" style="display:none;">
+    <h2>This profile could not be found</h2>
+    <p>The link may be incorrect, or the profile may have been deleted.</p>
+  </div>
+
+  <div id="profile-view" style="display:none;">
+
+    <h1 class="e-name" id="v-name"></h1>
+
+    <div class="e-vitals">
+      <div class="e-vital">
+        <div class="label">Blood group</div>
+        <div class="value" id="v-blood"></div>
+      </div>
+      <div class="e-vital" id="v-age-wrap">
+        <div class="label">Age</div>
+        <div class="value" id="v-age"></div>
+      </div>
+      <div class="e-vital" id="v-city-wrap">
+        <div class="label">City</div>
+        <div class="value" id="v-city"></div>
+      </div>
+    </div>
+
+    <section class="e-section" id="s-conditions" style="display:none;">
+      <h3>Existing conditions</h3>
+      <p id="v-conditions"></p>
+    </section>
+
+    <section class="e-section" id="s-allergies" style="display:none;">
+      <h3>Allergies</h3>
+      <p id="v-allergies"></p>
+    </section>
+
+    <section class="e-section" id="s-medicines" style="display:none;">
+      <h3>Current medicines</h3>
+      <p id="v-medicines"></p>
+    </section>
+
+    <section class="e-section" id="s-hospital" style="display:none;">
+      <h3>Usually treated at</h3>
+      <p id="v-hospital"></p>
+    </section>
+
+    <section class="e-section">
+      <h3>Emergency contacts</h3>
+      <div id="v-contacts"></div>
+    </section>
+
+    <div class="updated-note" id="v-updated"></div>
+
+  </div>
+
+</main>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="db.js"></script>
+<script src="view.js"></script>
+</body>
+</html>

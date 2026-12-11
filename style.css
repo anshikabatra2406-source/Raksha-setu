@@ -1,0 +1,351 @@
+/* ===========================================================
+   Raksha Setu — design tokens
+   A calm, trustworthy clinical feel, with one urgent accent
+   reserved only for emergency actions.
+   =========================================================== */
+
+:root {
+  --ink: #16212B;
+  --ink-soft: #4B5A64;
+  --paper: #F6F7F5;
+  --paper-raised: #FFFFFF;
+  --line: #DCE1E2;
+  --teal: #1F6F66;
+  --teal-deep: #164F49;
+  --red: #C23B3B;
+  --red-deep: #9C2E2E;
+  --amber: #B6812B;
+
+  --serif: "Source Serif 4", Georgia, serif;
+  --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --radius: 3px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: var(--serif);
+  color: var(--ink);
+  line-height: 1.2;
+  margin: 0 0 0.5em 0;
+  font-weight: 600;
+}
+
+h1 { font-size: 2.1rem; }
+h2 { font-size: 1.5rem; }
+h3 { font-size: 1.15rem; }
+
+p { margin: 0 0 1em 0; color: var(--ink-soft); max-width: 62ch; }
+
+a { color: var(--teal-deep); }
+
+/* ---------- layout shell ---------- */
+
+.shell {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 20px 80px;
+}
+
+header.top {
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 48px;
+}
+
+.top-inner {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 22px 20px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.brand {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--teal-deep);
+  text-decoration: none;
+  letter-spacing: 0.01em;
+}
+
+.brand span {
+  color: var(--ink-soft);
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  font-weight: 400;
+  margin-left: 8px;
+}
+
+nav.top-links a {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  text-decoration: none;
+  margin-left: 22px;
+}
+nav.top-links a:hover { color: var(--ink); }
+
+/* ---------- hero ---------- */
+
+.hero {
+  padding: 8px 0 44px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 44px;
+}
+
+.hero .kicker {
+  font-family: var(--serif);
+  font-style: italic;
+  color: var(--teal);
+  font-size: 1.05rem;
+  margin-bottom: 10px;
+}
+
+.hero h1 { max-width: 16ch; }
+
+.hero-actions {
+  display: flex;
+  gap: 14px;
+  margin-top: 28px;
+  flex-wrap: wrap;
+}
+
+/* ---------- buttons ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 22px;
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  font-family: var(--sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+}
+.btn:active { transform: translateY(1px); }
+
+.btn-primary {
+  background: var(--teal-deep);
+  color: #fff;
+}
+.btn-primary:hover { background: var(--teal); }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--line);
+}
+.btn-ghost:hover { border-color: var(--ink-soft); }
+
+.btn-emergency {
+  background: var(--red);
+  color: #fff;
+  font-size: 1.05rem;
+  padding: 16px 26px;
+  width: 100%;
+}
+.btn-emergency:hover { background: var(--red-deep); }
+
+/* ---------- form ---------- */
+
+.field-group {
+  margin-bottom: 30px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--line);
+}
+.field-group:last-of-type { border-bottom: none; }
+
+.field-group h3 {
+  margin-bottom: 4px;
+}
+.field-group .hint {
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+  margin-bottom: 16px;
+}
+
+label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 6px;
+  margin-top: 16px;
+}
+label:first-of-type { margin-top: 0; }
+
+input[type="text"],
+input[type="tel"],
+input[type="number"],
+select,
+textarea {
+  width: 100%;
+  padding: 11px 13px;
+  font-size: 0.95rem;
+  font-family: var(--sans);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper-raised);
+  color: var(--ink);
+}
+input:focus, select:focus, textarea:focus {
+  outline: 2px solid var(--teal);
+  outline-offset: 1px;
+  border-color: var(--teal);
+}
+
+textarea { resize: vertical; min-height: 70px; }
+
+.row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.contact-block {
+  background: var(--paper-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-top: 14px;
+}
+
+.small-link {
+  font-size: 0.85rem;
+  background: none;
+  border: none;
+  color: var(--teal-deep);
+  cursor: pointer;
+  padding: 4px 0;
+  text-decoration: underline;
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 20px;
+}
+.checkbox-row input { width: auto; margin-top: 3px; }
+.checkbox-row label { margin: 0; font-weight: 400; color: var(--ink-soft); font-size: 0.85rem; }
+
+/* ---------- confirmation / profile link ---------- */
+
+.result-box {
+  background: var(--paper-raised);
+  border: 1px solid var(--teal);
+  border-radius: var(--radius);
+  padding: 24px;
+  text-align: center;
+}
+.result-box .link-display {
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  color: var(--teal-deep);
+  word-break: break-all;
+  margin: 14px 0;
+}
+
+/* ---------- emergency view page ---------- */
+
+.e-top {
+  background: var(--red);
+  color: #fff;
+  text-align: center;
+  padding: 14px 20px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: 0.02em;
+}
+
+.e-name {
+  font-size: 2rem;
+  margin-top: 28px;
+}
+
+.e-vitals {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin: 18px 0 30px;
+}
+.e-vital {
+  border-left: 3px solid var(--red);
+  padding-left: 12px;
+}
+.e-vital .label { font-size: 0.75rem; color: var(--ink-soft); text-transform: uppercase; letter-spacing: 0.06em; }
+.e-vital .value { font-family: var(--serif); font-size: 1.3rem; color: var(--ink); }
+
+.e-section {
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+}
+.e-section h3 { margin-bottom: 10px; }
+
+.e-contact {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--paper-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin-bottom: 10px;
+}
+.e-contact .who { font-weight: 600; }
+.e-contact .rel { color: var(--ink-soft); font-size: 0.85rem; }
+.e-contact a.call {
+  background: var(--teal-deep);
+  color: #fff;
+  text-decoration: none;
+  padding: 9px 16px;
+  border-radius: var(--radius);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.updated-note {
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+  margin-top: 30px;
+  text-align: center;
+}
+
+/* ---------- misc ---------- */
+
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.footer-note {
+  border-top: 1px solid var(--line);
+  margin-top: 60px;
+  padding-top: 20px;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 560px) {
+  .row-2 { grid-template-columns: 1fr; }
+  .top-inner { flex-direction: column; align-items: flex-start; gap: 10px; }
+  nav.top-links a { margin-left: 0; margin-right: 18px; }
+}
