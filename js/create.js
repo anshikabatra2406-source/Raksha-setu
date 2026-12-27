@@ -64,14 +64,7 @@ document.getElementById("profile-form").addEventListener("submit", async (e) => 
     const id = await saveProfile(profileData);
     const link = `${window.location.origin}${window.location.pathname.replace("create.html", "")}view.html?id=${id}`;
 
-    document.getElementById("form-screen").style.display = "none";
-    document.getElementById("success-screen").style.display = "block";
-    document.getElementById("profile-link").textContent = link;
-
-    document.getElementById("copy-link").addEventListener("click", () => {
-      navigator.clipboard.writeText(link);
-      document.getElementById("copy-link").textContent = "Copied!";
-    });
+    window.location.href = link;
   } catch (err) {
     console.error(err);
     alert("Something went wrong saving your profile. Check that firebase-config.js has your real Firebase keys, then try again.");
